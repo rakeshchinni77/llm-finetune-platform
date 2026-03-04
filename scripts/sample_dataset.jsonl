@@ -1,0 +1,5 @@
+{"instruction": "Translate to French", "input": "Hello", "output": "Bonjour"}
+{"instruction": "Translate to French", "input": "Good morning", "output": "Bonjour"}
+{"instruction": "Translate to French", "input": "Good night", "output": "Bonne nuit"}
+{"instruction": "Translate to French", "input": "Thank you", "output": "Merci"}
+{"instruction": "Translate to French", "input": "See you later", "output": "À plus tard"}

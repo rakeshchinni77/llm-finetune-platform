@@ -1,0 +1,13 @@
+install:
+  - cd backend
+  - pip install -r requirements.txt
+
+lint:
+  - cd backend
+  - flake8 app
+
+tests:
+  - cd backend
+  - pytest --cov=app --cov-report=term-missing
+
+coverage_target: 80
