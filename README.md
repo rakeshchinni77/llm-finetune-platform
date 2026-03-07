@@ -45,7 +45,7 @@ FastAPI Backend API
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ## Backend
 
