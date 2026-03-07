@@ -80,36 +80,125 @@ FastAPI Backend API
 
 ---
 
-# Project Structure
+#  Project Structure
 
 ```
-llm-finetune-platform
+llm-finetune-platform/
 │
-├── backend
-│   ├── app
-│   │   ├── api
-│   │   ├── core
-│   │   ├── crud
-│   │   ├── models
-│   │   ├── schemas
-│   │   ├── services
-│   │   ├── tasks
-│   │   └── training
+├── .github/
+│   └── workflows/
+│       └── ci.yml                    # GitHub Actions CI pipeline
+│
+├── docker-compose.yml                # Multi-container orchestration
+├── README.md                         # Project documentation
+├── ARCHITECTURE.md                   # System architecture documentation
+├── .env.example                      # Environment variable template
+├── .gitignore                        # Git ignored files
+├── pytest.ini                        # Pytest configuration (coverage + options)
+│
+├── frontend/                         # React + Vite frontend
 │   │
-│   ├── tests
-│   ├── requirements.txt
-│   └── Dockerfile
+│   ├── Dockerfile                    # Frontend container build
+│   ├── package.json                  # Frontend dependencies
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   │
+│   └── src/
+│       ├── api/                      # API client functions
+│       ├── components/               # UI components
+│       ├── hooks/                    # Custom React hooks
+│       ├── context/                  # Global state management
+│       ├── pages/                    # Page-level components
+│       └── App.jsx                   # Root application component
 │
-├── frontend
-│   ├── src
-│   └── Dockerfile
+├── backend/                          # FastAPI backend
+│   │
+│   ├── Dockerfile                    # Backend container
+│   ├── requirements.txt              # Python dependencies
+│   ├── pyproject.toml
+│   ├── alembic.ini                   # Alembic configuration
+│   │
+│   ├── app/
+│   │   │
+│   │   ├── main.py                   # FastAPI application entry point
+│   │   │
+│   │   ├── core/                     # Core infrastructure modules
+│   │   │   ├── config.py             # Environment configuration
+│   │   │   ├── database.py           # Database connection
+│   │   │   ├── security.py           # JWT auth + password hashing
+│   │   │   ├── logging.py            # Logging configuration
+│   │   │   └── celery_app.py         # Celery configuration
+│   │   │
+│   │   ├── models/                   # SQLAlchemy models
+│   │   │   ├── base.py
+│   │   │   ├── user.py
+│   │   │   ├── dataset.py
+│   │   │   ├── job.py
+│   │   │   └── model_registry.py
+│   │   │
+│   │   ├── schemas/                  # Pydantic schemas
+│   │   │   ├── auth.py
+│   │   │   ├── dataset.py
+│   │   │   ├── job.py
+│   │   │   ├── model_registry.py
+│   │   │   └── user.py
+│   │   │
+│   │   ├── crud/                     # Database operations
+│   │   │   ├── user_crud.py
+│   │   │   ├── dataset_crud.py
+│   │   │   ├── job_crud.py
+│   │   │   └── model_registry_crud.py
+│   │   │
+│   │   ├── api/                      # API routes
+│   │   │   ├── deps.py               # Dependency injection
+│   │   │   │
+│   │   │   └── v1/
+│   │   │       ├── auth.py           # Authentication endpoints
+│   │   │       ├── datasets.py       # Dataset endpoints
+│   │   │       ├── jobs.py           # Training job endpoints
+│   │   │       └── models.py         # Model registry endpoints
+│   │   │
+│   │   ├── services/                 # Business logic layer
+│   │   │   ├── validation.py         # Dataset validation pipeline
+│   │   │   ├── validation_report.py
+│   │   │   ├── duplicate_detector.py
+│   │   │   ├── toxicity_scan.py
+│   │   │   ├── tokenizer.py
+│   │   │   ├── s3_service.py         # MinIO object storage
+│   │   │   └── wandb_service.py      # W&B experiment tracking
+│   │   │
+│   │   ├── tasks/                    # Background tasks
+│   │   │   └── training_task.py      # Celery training job task
+│   │   │
+│   │   └── training/                 # Training pipeline
+│   │       ├── trainer.py
+│   │       ├── model_loader.py
+│   │       ├── dataset_loader.py
+│   │       ├── evaluator.py
+│   │       └── artifact_manager.py
+│   │
+│   ├── alembic/                      # Database migrations
+│   │
+│   └── tests/                        # Automated tests
+│       ├── test_auth.py
+│       ├── test_datasets.py
+│       ├── test_jobs.py
+│       ├── test_jobs_extra.py
+│       ├── test_jobs_extra2.py
+│       ├── test_models.py
+│       ├── test_security.py
+│       ├── test_s3_service.py
+│       ├── test_validation_pipeline.py
+│       └── test_wandb_service.py
 │
-├── worker
-│   └── Dockerfile
+├── worker/                           # Celery worker container
+│   │
+│   ├── Dockerfile                    # Worker container build
+│   └── requirements.txt              # Worker dependencies
 │
-├── docker-compose.yml
-├── .env.example
-└── README.md
+└── scripts/
+    ├── seed_db.py                    # Optional DB seeding script
+    └── sample_dataset.jsonl          # Example dataset
 ```
 
 ---
