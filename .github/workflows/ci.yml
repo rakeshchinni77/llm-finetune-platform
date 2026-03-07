@@ -72,3 +72,7 @@ jobs:
         run: |
           cd backend
           pytest
+
+      - name: Build Docker images
+        run: |
+          docker compose build
