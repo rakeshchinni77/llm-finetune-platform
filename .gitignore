@@ -1,38 +1,16 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
 .venv
-env
-venv
-
-# Node
+__pycache__
+*.pyc
 node_modules
-dist
-
-# Environment
 .env
-
-# Logs
-*.log
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Coverage
-.coverage
-htmlcov/
-
-# Docker
-*.pid
-
-# IDE
-.vscode/
-.idea/
-
-# Data
-datasets/
-artifacts/
-wandb/
+wandb
+mlruns
+datasets
+data
+models
+artifacts
+*.pt
+*.bin
+*.safetensors
+dist
+build
