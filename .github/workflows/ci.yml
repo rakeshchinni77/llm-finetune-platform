@@ -48,13 +48,13 @@ jobs:
         run: |
           cd backend
           pip install -r requirements.txt
-          pip install flake8
+          pip install flake8 pytest pytest-cov
 
       - name: Run flake8 lint
         run: |
           flake8 backend/app
 
-      - name: Run backend tests
+      - name: Run backend tests with coverage
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/finetune_db
           REDIS_URL: redis://localhost:6379/0
@@ -71,4 +71,4 @@ jobs:
           WANDB_PROJECT: llm-finetune-platform
         run: |
           cd backend
-          pytest --maxfail=1 --disable-warnings
+          pytest
