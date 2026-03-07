@@ -48,3 +48,7 @@ jobs:
         run: |
           cd backend
           pip install -r requirements.txt
+          pip install flake8
+      - name: Run flake8 lint
+        run: |
+          flake8 backend/app
