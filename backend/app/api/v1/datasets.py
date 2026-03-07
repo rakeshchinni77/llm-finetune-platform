@@ -25,7 +25,7 @@ validator = DatasetValidator()
 
 
 # Upload Dataset
-@router.post("/datasets/upload", response_model=DatasetResponse)
+@router.post("/upload", response_model=DatasetResponse)
 def upload_dataset(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
