@@ -1,0 +1,17 @@
+.venv
+venv
+node_modules
+.git
+.gitignore
+datasets
+data
+models
+artifacts
+wandb
+mlruns
+*.pt
+*.bin
+*.safetensors
+*.zip
+*.tar
+*.tar.gz
