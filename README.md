@@ -208,7 +208,7 @@ llm-finetune-platform/
 ## 1️.Clone Repository
 
 ```bash
-git clone https://github.com/your-username/llm-finetune-platform.git
+git clone https://github.com/rakeshchinni77/llm-finetune-platform.git
 cd llm-finetune-platform
 ```
 
